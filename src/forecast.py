@@ -213,6 +213,10 @@ def main(root=ROOT):
     directory = root / "outputs" / "tables"
     directory.mkdir(parents=True, exist_ok=True)
     summarize_errors(backtests).to_csv(directory / "baseline_errors.csv", index=False)
+    predictions = backtests["sarima_log"].loc[
+        backtests["sarima_log"]["horizon"].eq(1), ["target", "forecast"]
+    ].rename(columns={"target": "month", "forecast": "forecast_usd"})
+    predictions.to_csv(directory / "baseline_forecast_monthly.csv", index=False, date_format="%Y-%m-%d")
 
 
 if __name__ == "__main__":

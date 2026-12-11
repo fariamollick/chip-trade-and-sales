@@ -33,8 +33,13 @@ python -m src.clean
 python -m src.hhi
 python -m src.forecast
 python -m src.trade_backtest
+python -m src.build_dashboard
 python -m pytest -q
 ```
+
+### Dashboard
+
+Run `python -m src.build_dashboard` to rebuild [docs/index.html](docs/index.html) from the saved aggregate CSVs. Open the HTML directly to preview it. Charts load Plotly from its CDN. For GitHub Pages, commit the generated page, then choose **Settings → Pages → Deploy from a branch → `main` → `/docs`**.
 
 ## Repo layout
 
