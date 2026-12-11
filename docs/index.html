@@ -73,7 +73,7 @@ a { color: #135687; text-underline-offset: .16em; }
       <a href="#concentration">Concentration</a><a href="#sales">Sales</a><a href="#bridge">Bridge</a>
     </nav>
     <h1 id="top">Do shifts in which countries export HS 8542 integrated circuits help predict worldwide chip sales?</h1>
-    <p class="answer">Adding export concentration (HHI) did not reliably improve the sales forecast (paired one-month Diebold–Mariano test, <strong>p = 0.898</strong>).</p>
+    <p class="answer">Adding export concentration (HHI) did not reliably improve the sales forecast (paired Diebold–Mariano test at a one-month forecast horizon and two-month publication lag, <strong>p = 0.898</strong>).</p>
     <p class="stamp">Data through October 2026; built 2026-12-11</p>
   </div>
 </header>
@@ -90,7 +90,7 @@ a { color: #135687; text-underline-offset: .16em; }
           <select id="series">
             <option value="top10">Top-ten panel</option>
             <option value="strict">Strict 47 panel</option>
-            <option value="all">All reporters</option>
+            <option value="all">All reporters (screened)</option>
             <option value="pooled">China + Hong Kong pooled</option>
           </select>
         </label></div>
@@ -138,6 +138,7 @@ a { color: #135687; text-underline-offset: .16em; }
       <li>The feature panel excludes mainland China, Korea, and Taiwan.</li>
       <li>Exports show where chips ship from. Trading hubs can re-export chips made elsewhere.</li>
       <li>Release dates are unavailable in this current data vintage. Publication lags are assumed, and panel selection uses later coverage, so the test is pseudo out-of-sample.</li>
+      <li>Paired-test p-values use a normal reference and an overlap-adjusted variance. They omit the Harvey–Leybourne–Newbold small-sample adjustment.</li>
     </ul>
   </section>
   <section id="sources" aria-labelledby="sources-title">
@@ -265,7 +266,10 @@ function drawBridge() {
   const b = data.bridge.find(row => match(row) && row.model === 'seasonal_regression_hhi');
   const dm = data.tests.find(row => match(row) && row.comparison === 'hhi_vs_baseline');
   const placebo = data.tests.find(row => match(row) && row.comparison === 'hhi_vs_placebo');
-  el('paired').textContent = pText(dm?.p_value);
+  const gain = dm?.mean_absolute_error_gain_usd;
+  const change = gain == null ? '' : gain === 0 ? 'MAE tied. ' :
+    'Adding HHI ' + (gain > 0 ? 'lowered' : 'raised') + ' MAE by $' + (Math.abs(gain) / 1e6).toFixed(2) + 'M. ';
+  el('paired').textContent = change + pText(dm?.p_value);
   if (placebo?.mean_absolute_error_gain_usd == null) {
     el('placebo').textContent = 'Unavailable on matched forecast dates.';
   } else {
