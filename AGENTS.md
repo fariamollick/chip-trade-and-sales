@@ -8,7 +8,7 @@ Test whether shifts in which countries export integrated circuits (HS code 8542)
 
 ## Standing rules
 
-- Use Python 3.11 with pandas, numpy, statsmodels, and matplotlib. Pin dependency versions in `requirements.txt`.
+- Use Anaconda Python 3.14.6 on Windows to reproduce the saved baseline backtest. Set `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` to `1` for the run. Python 3.12.10 also passes the test suite. Pin dependency versions in `requirements.txt`.
 - Treat `data/raw/` as read-only. Save cleaned data in `data/processed/`.
 - Keep API keys, tokens, and other secrets out of code, notebooks, and commits. Read secrets from environment variables or Colab secrets.
 - Work offline. Use only files in `data/` as data sources. If a required data file is missing, report which file is missing and stop.
